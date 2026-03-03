@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+
+<div>
+    {% if not request.user.is_authenticated %}
+    <a href="{% url 'register' %}" >register</a>
+    <a href="{% url 'login' %}" >log in </a>
+    {% else %}
+    <a href="{% url 'logout' %}" >log out </a>
+    {% endif %}
+</div>
+
+<h1>Categories</h1>
+
+<a href="{% url 'category' %}"> Create Category</a>
+<hr>
+
+{% for category in categories %}
+    <h2>
+        <a href="{% url 'update_category' category.pk %}">
+            {{ category.name }}
+        </a>
+    </h2>
+{% endfor %}
+
+<hr>
+
+<h1>Cars</h1>
+
+<a href="{% url 'car' %}">+ Create Car</a>
+<hr>
+
+{% for car in cars %}
+<hr>
+<ul>
+    <li>
+        Car name:
+        <a href="{% url 'update_car' car.pk %}">
+            {{ car.name }}
+        </a>
+    </li>
+    <li>Model: {{car.model}}</li>
+    <li>Price: {{car.price}}</li>
+    <li>Description: {{car.description}}</li>
+
+    {% if car.image %}
+    <li>
+        Rasmi:
+        <img src="{{car.image.url}}" width="300px">
+    </li>
+    {% endif %}
+</ul>
+<hr>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Detail</title>
+</head>
+<body>
+
+<h1>{{ category.name }}</h1>
+
+<hr>
+
+<a href="{% url 'update_category' category.pk %}">Update</a>
+<br>
+<a href="{% url 'delete_category' category.pk %}">Delete</a>
+
+<hr>
+
+<a href="{% url 'home' %}">⬅ Ortga qaytish</a>
+
+</body>
+</html>
